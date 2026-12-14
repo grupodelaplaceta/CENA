@@ -131,22 +131,15 @@
       <label class="chk"><input type="checkbox" name="d" value="mar"> Mar 22</label>
     </div>
   </div>
-  <div class="row">
-    <div><label for="guests">¿Traerás invitados?</label>
-      <select id="guests"><option value="0">No</option><option value="1">Sí, 1</option><option value="2">Sí, 2</option><option value="3">Sí, 3</option><option value="4">Sí, 4 o más</option><option value="?">Aún no lo sé</option></select></div>
-    <div><label for="cam">¿Te parece bien salir tú en el vídeo? <span class="hint">solo tú</span></label>
-      <select id="cam"><option value="si">Sí, sin problema</option><option value="igual">Me da igual</option><option value="no">Prefiero no salir</option></select></div>
-  </div>
-  <div id="gcWrap" hidden><label for="gcam">¿Y las personas que traes? <span class="hint">pueden salir o no, cada una decide por sí misma</span></label>
-    <select id="gcam"><option value="no-se">Aún no lo sé</option><option value="si">Pueden salir en el vídeo</option><option value="algunos">Alguna o todas prefieren no salir</option></select>
-    <p class="muted small" style="margin:8px 0 0">Aunque tú salgas, tu invitado puede no salir. Cada invitado también lo marca en su propia inscripción.</p></div>
+  <div><label for="guests">¿Traerás invitados?</label>
+    <select id="guests"><option value="0">No</option><option value="1">Sí, 1</option><option value="2">Sí, 2</option><option value="3">Sí, 3</option><option value="4">Sí, 4 o más</option><option value="?">Aún no lo sé</option></select></div>
   <div><label for="alg">Alergias o intolerancias <span class="hint">tuyas y de quien traigas, si las hay</span></label><textarea id="alg" maxlength="300" placeholder="Por ejemplo: sin gluten, alergia a los frutos secos…"></textarea></div>
   <div class="msg" id="fm" role="status"></div>
   <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
     <button class="btn" id="save" type="submit">Apuntarme</button>
     <button class="btn ghost" id="del" type="button" hidden>Borrar mi inscripción</button>
   </div>
-  <p class="muted small">Tu nombre, los días y si traes invitados los ven todos los apuntados. El teléfono, las alergias y lo del vídeo (el tuyo y el de tus invitados) solo los ve quien organiza. Si vuelves a abrir esta página desde el mismo navegador, puedes cambiar tus datos.</p>
+  <p class="muted small">Tu nombre, los días y si traes invitados los ven todos los apuntados. El teléfono y las alergias solo los ve quien organiza. Si vuelves a abrir esta página desde el mismo navegador, puedes cambiar tus datos.</p>
 </form>
 </section>
 
@@ -164,7 +157,7 @@
 
 </main>
 <footer class="wrap muted small" style="padding-bottom:48px">Parc Francolí, Tarragona · Especial Navidad 2026
-<p class="legal" style="margin-top:12px">Los datos que dejas aquí (nombre, teléfono, días, invitados, alergias y preferencia sobre salir en el vídeo) se usan solo para organizar esta cena y el rodaje del especial. Salir en el vídeo es voluntario y cada persona decide por sí misma. Puedes pedir que se borren tus datos o borrarlos tú desde esta página.</p></footer>
+<p class="legal" style="margin-top:12px">Los datos que dejas aquí (nombre, teléfono, días, invitados y alergias) se usan solo para organizar esta cena y el rodaje del especial. Salir en el vídeo es voluntario y cada persona decide por sí misma. Puedes pedir que se borren tus datos o borrarlos tú desde esta página.</p></footer>
 
 <script src="/config.js"></script>
 <script src="/fondo.js"></script>
@@ -185,9 +178,7 @@
 
   function setStatus(t,cls){var s=$('#status');s.textContent=t;s.className='msg '+cls}
   function setFm(t,cls){var m=$('#fm');m.textContent=t;m.className='msg'+(cls?' '+cls:'')}
-  function gcToggle(){$('#gcWrap').hidden=$('#guests').value==='0'}
   $('#kind').addEventListener('change',function(){$('#byWrap').hidden=this.value!=='invitado'});
-  $('#guests').addEventListener('change',gcToggle);
 
   function renderEst(n){
     var sizes=[6,8,10,12,15,20];
@@ -260,7 +251,7 @@
     $('#name').value=x.name||'';$('#phone').value=x.phone||'';
     $('#kind').value=x.kind||'placeta';$('#byWrap').hidden=$('#kind').value!=='invitado';
     $('#by').value=x.by||'';$('#guests').value=String(x.guests===undefined?'0':x.guests);
-    $('#cam').value=x.cam||'si';$('#gcam').value=x.gcam||'no-se';gcToggle();$('#alg').value=x.alg||'';
+    $('#alg').value=x.alg||'';
     document.querySelectorAll('input[name=d]').forEach(function(c){c.checked=(x.days||[]).indexOf(c.value)>=0});
   }
   function prefill(){
@@ -287,7 +278,7 @@
     var kind=$('#kind').value,by=$('#by').value.trim();
     if(kind==='invitado'&&!by){setFm('Escribe el nombre de la persona que te invita.','err');$('#by').focus();return}
     var g=$('#guests').value;
-    var args={p_pass:window.CENA_PASS,p_id:uid,p_name:name,p_phone:phone,p_kind:kind,p_by:by,p_days:days,p_guests:g,p_cam:$('#cam').value,p_gcam:g==='0'?'':$('#gcam').value,p_alg:$('#alg').value.trim()};
+    var args={p_pass:window.CENA_PASS,p_id:uid,p_name:name,p_phone:phone,p_kind:kind,p_by:by,p_days:days,p_guests:g,p_cam:'si',p_gcam:'',p_alg:$('#alg').value.trim()};
     $('#save').disabled=true;setFm('Guardando…','info');
     C.rpc('cena_save',args)
       .then(function(){$('#del').hidden=false;$('#save').textContent='Guardar cambios';setFm('Listo, ya estás apuntado/a. Puedes volver aquí y cambiar tus datos cuando quieras.','ok');refresh()})
@@ -298,7 +289,7 @@
   $('#del').addEventListener('click',function(){
     $('#del').disabled=true;
     C.rpc('cena_delete',{p_pass:window.CENA_PASS,p_id:uid})
-      .then(function(){$('#del').hidden=true;$('#save').textContent='Apuntarme';$('#f').reset();$('#byWrap').hidden=true;gcToggle();setFm('Tu inscripción se ha borrado.','ok');refresh()})
+      .then(function(){$('#del').hidden=true;$('#save').textContent='Apuntarme';$('#f').reset();$('#byWrap').hidden=true;setFm('Tu inscripción se ha borrado.','ok');refresh()})
       .catch(function(){setFm('No se pudo borrar. Inténtalo de nuevo.','err')})
       .then(function(){$('#del').disabled=false});
   });

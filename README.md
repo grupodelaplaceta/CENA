@@ -18,8 +18,8 @@ Sitio estático para Vercel con Supabase como base de datos. No usa nada de Clau
 
 ## Dónde ver los datos
 
-En Supabase, Table Editor, tabla `cena_inscripciones`: nombre, teléfono, quién invita, días, invitados, vídeo (`cam` y `gcam`), alergias.
-Teléfono, alergias y vídeo no salen nunca por la lista pública.
+En Supabase, Table Editor, tabla `cena_inscripciones`: nombre, teléfono, quién invita, días, invitados y alergias. Las columnas `cam` y `gcam` ya no se usan.
+Teléfono y alergias no salen nunca por la lista pública.
 
 ## Contraseña
 
