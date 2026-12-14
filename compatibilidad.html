@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compatibilidad de días</title>
+<meta name="description" content="Estadística de disponibilidad para la cena de Navidad en el Parc Francolí: qué día encaja mejor, cuánto costaría y quién vendría.">
+<meta name="theme-color" content="#150640">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Estás invitado a la cena de Navidad del grupo de la placeta">
+<meta property="og:description" content="Parc Francolí, de sábado 19 a martes 22 a las 18:00. Pica pica y postre. Entra con el código NOSPILLEBAILANDO.">
+<meta property="og:url" content="__SITE__/">
+<meta property="og:image" content="__SITE__/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Estás invitado a la cena de Navidad del grupo de la placeta">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="gate"><div class="gatebox">
+  <div class="eyebrow">Cena de Navidad · Parc Francolí</div>
+  <h1>Entrada</h1>
+  <p class="muted" style="margin-top:8px">Escribe la contraseña para ver la página.</p>
+  <form id="gf" novalidate>
+    <div><label for="gp">Contraseña</label><input id="gp" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false"></div>
+    <div class="msg" id="gm" role="status"></div>
+    <button class="btn" id="gb" type="submit">Entrar</button>
+  </form>
+</div></div>
+<svg class="garland" viewBox="0 0 760 70" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 8 Q95 56 190 14 T380 14 T570 14 T760 10" fill="none" stroke="#5a48b0" stroke-width="2"/>
+  <g>
+    <circle class="bulb" cx="48" cy="34" r="6" fill="#d7b4ff"/><circle class="bulb" cx="100" cy="38" r="6" fill="#ff7a85"/>
+    <circle class="bulb" cx="150" cy="30" r="6" fill="#ffd98a"/><circle class="bulb" cx="236" cy="28" r="6" fill="#7fcfa6"/>
+    <circle class="bulb" cx="286" cy="38" r="6" fill="#d7b4ff"/><circle class="bulb" cx="336" cy="30" r="6" fill="#ff7a85"/>
+    <circle class="bulb" cx="426" cy="28" r="6" fill="#ffd98a"/><circle class="bulb" cx="476" cy="38" r="6" fill="#d7b4ff"/>
+    <circle class="bulb" cx="526" cy="30" r="6" fill="#7fcfa6"/><circle class="bulb" cx="616" cy="28" r="6" fill="#ff7a85"/>
+    <circle class="bulb" cx="666" cy="38" r="6" fill="#d7b4ff"/><circle class="bulb" cx="716" cy="30" r="6" fill="#ffd98a"/>
+  </g>
+</svg>
+<header class="wrap hero" style="padding-bottom:24px">
+  <div class="eyebrow">Cena de Navidad · Parc Francolí</div>
+  <h1 style="font-size:clamp(36px,8vw,60px)">Compatibilidad <em>de días</em></h1>
+  <p style="font-size:18px">Qué día encaja mejor, cuánta gente vendría, cuánto saldría y quiénes serían. Se calcula con las inscripciones que hay ahora mismo.</p>
+  <a class="cta ghost" style="margin-left:0;margin-top:6px" href="/">Volver e inscribirme</a>
+</header>
+
+<main class="wrap">
+
+<section id="resultado">
+<div class="eyebrow">Día más óptimo</div>
+<div class="verdict" aria-live="polite">
+  <div class="muted small" id="v-sub">Cargando…</div>
+  <div class="v" id="v-day">–</div>
+  <div id="v-detail"></div>
+  <div class="rule">El día elegido será el que mejor le venga a la mayoría de la gente. Si hay empate, se decide entre los días empatados.</div>
+</div>
+</section>
+
+<section id="estadistica">
+<div class="eyebrow">Estadística</div>
+<h2>Quién puede cada día</h2>
+<div id="rows"></div>
+<p class="muted small" style="margin-top:12px">El porcentaje es sobre las personas apuntadas.</p>
+</section>
+
+<section id="dinero">
+<div class="eyebrow">Dinero</div>
+<h2 id="m-h">Cuánto habría</h2>
+<div class="price">
+  <div class="card" aria-live="polite">
+    <div class="muted small" id="m-label">–</div>
+    <div class="big" id="m-pp">–</div>
+    <div class="muted small">por persona, IVA incluido, sin bebida</div>
+    <p style="margin-top:14px;font-size:18px"><b id="m-total">–</b> <span class="muted small">en total</span></p>
+    <p class="small" style="color:var(--lamp);margin-top:6px">Todas las personas pagan su parte, invitadas o no. Rondará los 6 € como máximo.</p>
+  </div>
+  <div class="card">
+    <h3>Compra estimada</h3>
+    <div class="scroll"><table class="est" id="shop"><thead><tr><th>Producto</th><th>Importe</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</div>
+<h3 style="font-size:22px;margin:28px 0 10px">Según el día</h3>
+<div class="scroll"><table class="est" id="perday"><thead><tr><th>Día</th><th>Personas</th><th>Total</th><th>Por persona</th></tr></thead><tbody></tbody></table></div>
+<p class="muted small" style="margin-top:12px">Las personas incluyen a los invitados anunciados que todavía no se han apuntado. La bebida está por confirmar y no entra en el cálculo.</p>
+</section>
+
+<section id="quienes">
+<div class="eyebrow">Quiénes</div>
+<h2 id="q-h">Quién vendría</h2>
+<ul class="chips" id="q-yes"></ul>
+<h3 style="font-size:20px;margin:24px 0 10px" id="q-no-h" hidden>No pueden ese día</h3>
+<ul class="chips" id="q-no"></ul>
+</section>
+
+</main>
+<footer class="wrap muted small" style="padding-bottom:48px">Parc Francolí, Tarragona · Especial Navidad 2026</footer>
+
+<script src="/config.js"></script>
+<script src="/fondo.js"></script>
+<script src="/cena.js"></script>
+<script>
+(function(){
+  var C=window.CENA,$=function(s){return document.querySelector(s)};
+  var chosen=null,data=null,userPicked=false;
+
+  function dayLabel(d){return d.dow+' '+d.num}
+  function pct(a,b){return b?Math.round(a/b*100):0}
+
+  function chips(ul,list,cls){
+    ul.textContent='';
+    list.forEach(function(p){
+      var li=document.createElement('li');if(cls)li.className=cls;
+      li.textContent=p.name+(p.kind==='invitado'&&p.by?' (invitado/a de '+p.by+')':'');
+      ul.appendChild(li);
+    });
+  }
+
+  function showDay(k){
+    chosen=k;
+    var d=data.days.filter(function(x){return x.k===k})[0];
+    $('#m-h').textContent='Cuánto habría el '+dayLabel(d.day).toLowerCase();
+    $('#m-label').textContent=d.n+(d.n===1?' persona':' personas')+(d.pending?' (incluye '+d.pending+' invitado'+(d.pending===1?'':'s')+' por apuntarse)':'');
+    $('#m-pp').textContent=d.n?'≈ '+C.eur(d.pp):'–';
+    $('#m-total').textContent=d.n?C.eur(d.total):'–';
+    var tb=$('#shop tbody');tb.textContent='';
+    if(d.n){C.lines(d.n).forEach(function(l){
+      var tr=document.createElement('tr');
+      var a=document.createElement('td');a.textContent=l.q+' × '+l.t;
+      var b=document.createElement('td');b.textContent=C.eur(l.q*l.p);
+      tr.appendChild(a);tr.appendChild(b);tb.appendChild(tr);
+    })}
+    $('#q-h').textContent='Quién vendría el '+dayLabel(d.day).toLowerCase();
+    chips($('#q-yes'),d.yes);
+    $('#q-no-h').hidden=!d.no.length;
+    chips($('#q-no'),d.no,'out');
+    document.querySelectorAll('#perday tbody tr').forEach(function(tr){tr.classList.toggle('me',tr.getAttribute('data-k')===k)});
+  }
+
+  function render(people){
+    data=C.stats(people);
+    var total=people.length;
+    if(!total){
+      $('#v-sub').textContent='Todavía no hay inscripciones';
+      $('#v-day').textContent='Sin datos';
+      $('#v-detail').textContent='En cuanto se apunte la primera persona, aquí saldrá el día que mejor encaja.';
+    }else{
+      var best=data.best,top=best[0];
+      var majority=data.max*2>total;
+      if(best.length===1){
+        $('#v-sub').textContent='El día que mejor le viene a la mayoría';
+        $('#v-day').textContent=dayLabel(top.day)+' a las 18:00';
+      }else{
+        $('#v-sub').textContent='Empate entre '+best.length+' días';
+        $('#v-day').textContent=best.map(function(b){return b.day.short+' '+b.day.num}).join(' o ');
+      }
+      $('#v-detail').textContent=data.max+' de '+total+' personas pueden ('+pct(data.max,total)+'%). '+(majority?'Es la mayoría.':'Todavía no llega a la mayoría.')+' Vendrían '+top.n+' personas y saldría a ≈ '+C.eur(top.pp)+' por persona.';
+    }
+    var rows=$('#rows');rows.textContent='';
+    data.days.forEach(function(d){
+      var top=data.max>0&&d.count===data.max;
+      var r=document.createElement('div');r.className='drow'+(top?' top':'');
+      var nm=document.createElement('div');nm.className='nm';nm.textContent=d.day.short+' '+d.day.num;
+      var tr=document.createElement('div');tr.className='tr';var i=document.createElement('i');i.style.width=pct(d.count,total)+'%';tr.appendChild(i);
+      var c=document.createElement('div');c.className='cnt';c.textContent=d.count+' · '+pct(d.count,total)+'%';
+      r.appendChild(nm);r.appendChild(tr);r.appendChild(c);
+      if(d.no.length){var m=document.createElement('div');m.className='miss';m.textContent='No pueden: '+d.no.map(function(p){return p.name}).join(', ');r.appendChild(m)}
+      rows.appendChild(r);
+    });
+    var tb=$('#perday tbody');tb.textContent='';
+    data.days.forEach(function(d){
+      var tr=document.createElement('tr');tr.setAttribute('data-k',d.k);
+      [dayLabel(d.day),d.n,d.n?C.eur(d.total):'–',d.n?C.eur(d.pp):'–'].forEach(function(v,idx){var td=document.createElement('td');td.textContent=v;tr.appendChild(td)});
+      tb.appendChild(tr);
+    });
+    var pick=userPicked&&chosen?chosen:(data.best.length?data.best[0].k:'sab');
+    showDay(pick);
+  }
+
+  $('#perday').addEventListener('click',function(e){
+    var tr=e.target.closest('tr[data-k]');if(tr&&data){userPicked=true;showDay(tr.getAttribute('data-k'))}
+  });
+
+  function refresh(){
+    C.load().then(render).catch(function(){
+      $('#v-sub').textContent='No se pudieron cargar los datos';
+      $('#v-day').textContent='Sin conexión';
+      $('#v-detail').textContent='Recarga la página en unos segundos.';
+    });
+  }
+  window.CENA_READY.then(refresh);
+  setInterval(function(){if(!document.hidden&&window.CENA_UNLOCKED)refresh()},30000);
+})();
+</script>
+</body>
+</html>
